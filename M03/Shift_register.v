@@ -1,0 +1,12 @@
+module shift_register (
+    input [3:0] SW,
+    input [3:0] KEY,
+    output reg[3:0] LEDR
+);
+    always @(posedge KEY[0]) begin
+        if (KEY[2])
+            LEDR<=SW;
+        else if(KEY[1]==1)
+            LEDR<={KEY[3],LEDR[3:1]};
+    end
+endmodule
